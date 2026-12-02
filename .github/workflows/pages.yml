@@ -18,12 +18,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Get the reviewed Carrier tour source
+        uses: actions/checkout@v4
+        with:
+          repository: melissacc213/senditgo-carrier-demo
+          ref: a540fa96bfc6f36c6e9991158a1d735fd8672361
+          path: carrier-guides
+          sparse-checkout: .github/guided-tour
+          persist-credentials: false
       - name: Stage the verified public artifact
         id: stage
         env:
           MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
         run: |
           directory=$(node prepare-deployment.mjs --require-mapbox)
+          printf '%s\n' "$GITHUB_SHA" > "$directory/.upstream-revision"
+          node carrier-guides/.github/guided-tour/tools/check-anchors.mjs "$directory"
+          node carrier-guides/.github/guided-tour/tools/inject.mjs "$directory"
           echo "directory=$directory" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v5
