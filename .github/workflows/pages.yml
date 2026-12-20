@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: melissacc213/senditgo-carrier-demo
-          ref: 3c67ddc55339d9c718b828f23bdd93455a1ad98d
+          ref: ea133a23990475da9d9c8a2248efe3c28c7688d2
           path: carrier-guides
           sparse-checkout: .github/guided-tour
           persist-credentials: false
